@@ -145,7 +145,14 @@ public class ModConfig {
 			// без файла умолчания уже новые: миграция не нужна, но версию надо записать
 			config.config_version = CURRENT_VERSION;
 		} else {
-			config.migrate();
+			try {
+				config.migrate();
+			} catch (RuntimeException e) {
+				MobScaler.LOGGER.error("Не смог мигрировать {}, беру значения по умолчанию (старый файл уйдёт в .bak)", PATH, e);
+				backupBroken();
+				config = new ModConfig();
+				config.config_version = CURRENT_VERSION;
+			}
 		}
 		config.save();
 		return config;
@@ -219,6 +226,11 @@ public class ModConfig {
 	private boolean oldPhantomPacks() {
 		if (phantom_packs == null || phantom_packs.size() != 4) {
 			return false;
+		}
+		for (int[] step : phantom_packs) {
+			if (step == null || step.length < 2) {
+				return false;
+			}
 		}
 		return phantom_packs.get(0)[0] == 3000 && phantom_packs.get(0)[1] == 1
 				&& phantom_packs.get(1)[0] == 5000 && phantom_packs.get(1)[1] == 5

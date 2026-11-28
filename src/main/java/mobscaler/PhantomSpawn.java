@@ -71,6 +71,9 @@ public final class PhantomSpawn {
 		}
 
 		double distance = Math.hypot(player.getX(), player.getZ());
+		if (config.phantomPackSize(distance) <= 0) {
+			return;
+		}
 		int pack = packToSpawn(config, distance, sleptRecently(player, random),
 				phantomsAround(level, player, config.phantom_limit_radius));
 		if (pack <= 0) {

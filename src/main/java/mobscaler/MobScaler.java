@@ -21,6 +21,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.monster.zombie.ZombieVillager;
 import net.minecraft.world.entity.monster.zombie.ZombifiedPiglin;
@@ -173,7 +174,7 @@ public class MobScaler implements ModInitializer {
 			accessor.setExplosionRadius((int) Math.round(3.0 + (config.creeper_radius_max - 3.0) * diff));
 		}
 
-		if (config.tipped_skeleton_arrows && monster instanceof AbstractSkeleton) {
+		if (config.tipped_skeleton_arrows && monster instanceof Skeleton) {
 			monster.addTag(TAG_ARROW + ARROW_EFFECTS.get(ThreadLocalRandom.current().nextInt(ARROW_EFFECTS.size())));
 		}
 
