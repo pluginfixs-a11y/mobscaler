@@ -1,6 +1,6 @@
 # MobScaler
 
-Server-side Fabric mod for Minecraft **26.2**. The further you go from world spawn, the stronger normal hostile
+Server-side Fabric mod for Minecraft **26.3**. The further you go from world spawn, the stronger normal hostile
 mobs become. Vanilla clients need nothing installed.
 
 ## What scales
@@ -66,7 +66,7 @@ stays flat.
 
 `world_border_radius` (20000 by default, `0` leaves the border alone) is applied on every server start, to
 **every dimension**: a vanilla border of `2 × radius` side length centred on (0, 0). That is **40000** for the
-`/worldborder` command, while players hit the wall 20000 blocks from spawn along the axes. In 26.2 the border is
+`/worldborder` command, while players hit the wall 20000 blocks from spawn along the axes. In 26.3 the border is
 per-dimension `SavedData` (`ServerLevel#getWorldBorder` → `getDataStorage().computeIfAbsent(WorldBorder.TYPE)`),
 so setting the overworld alone would leave the Nether and the End at the vanilla 29 999 984. The mod does it on
 start so a fresh or wiped world gets the limit without anyone typing a command.
